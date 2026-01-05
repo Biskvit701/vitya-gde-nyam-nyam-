@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Картинка со звуком</title>
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f0f0f0;
+    flex-direction: column;
+    font-family: sans-serif;
+  }
+  img {
+    width: 200px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  img:active {
+    transform: scale(0.95);
+  }
+  .disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<h2>витя,где ням ням?</h2>
+<img id="soundImage" src="foto.jpg" alt="Картинка" />
+<audio id="audio" src="sound.mp3"></audio>
+
+<script>
+  const img = document.getElementById('soundImage');
+  const audio = document.getElementById('audio');
+
+  img.addEventListener('click', () => {
+    if (audio.paused) { // если звук не играет
+      audio.play();
+      img.classList.add('disabled'); // блокируем картинку
+    }
+  });
+
+  audio.addEventListener('ended', () => {
+    img.classList.remove('disabled'); // включаем картинку снова
+  });
+</script>
+
+</body>
+</html>
